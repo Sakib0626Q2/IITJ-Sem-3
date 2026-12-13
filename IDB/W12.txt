@@ -1,0 +1,30 @@
+!pip install pymongo
+from pymongo import MongoClient
+
+url = ""
+client = MongoClient(url)
+
+db = client['techgear_db']
+orders_col = db['orders']
+customers_col = db['customers']
+
+orders_col.delete_many({})
+customers_col.delete_many({})
+
+store_orders = [
+    {"order_id": 101, "customer_id": "C1", "status": "shipped", "items": ["laptop", "mouse"], "total": 1250},
+    {"order_id": 102, "customer_id": "C2", "status": "shipped", "items": ["keyboard", "mouse"], "total": 110},
+    {"order_id": 103, "customer_id": "C1", "status": "shipped", "items": ["monitor", "hdmi cable"], "total": 350},
+    {"order_id": 104, "customer_id": "C3", "status": "pending", "items": ["mousepad", "mouse"], "total": 40},
+    {"order_id": 105, "customer_id": "C2", "status": "shipped", "items": ["laptop", "webcam"], "total": 1260}
+]
+
+store_customers = [
+    {"customer_id": "C1", "name": "Amit", "city": "Mumbai", "tier": "Gold"},
+    {"customer_id": "C2", "name": "Priya", "city": "Bengaluru", "tier": "Silver"},
+    {"customer_id": "C3", "name": "Rahul", "city": "Delhi", "tier": "Bronze"}
+]
+
+orders_col.insert_many(store_orders)
+customers_col.insert_many(store_customers)
+print("Both collections loaded successfully!")

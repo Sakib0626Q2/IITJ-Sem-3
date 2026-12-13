@@ -1,0 +1,20 @@
+!pip install pymongo
+from pymongo import MongoClient
+
+uri = ""
+client = MongoClient(uri)
+
+db = client['techgear_db']
+orders_col = db['orders']
+orders_col.delete_many({}) 
+
+store_orders = [
+    {"order_id": 101, "customer": "Amit", "status": "pending", "items": ["laptop", "mouse"], "total": 1250, "discount_code": "WELCOME10"},
+    {"order_id": 102, "customer": "Priya", "status": "shipped", "items": ["keyboard"], "total": 85},
+    {"order_id": 103, "customer": "Amit", "status": "shipped", "items": ["monitor"], "total": 350},
+    {"order_id": 104, "customer": "Rahul", "status": "pending", "items": ["mousepad"], "total": 15},
+    {"order_id": 105, "customer": "Priya", "status": "pending", "items": ["hdmi cable", "webcam"], "total": 120}
+]
+
+orders_col.insert_many(store_orders)
+print("E-commerce data loaded successfully!")

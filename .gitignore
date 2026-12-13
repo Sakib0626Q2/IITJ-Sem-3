@@ -1,0 +1,9 @@
+.idea
+.vscode
+*.iml.env
+.env
+atlas-credentials.env
+*.zip
+.exe
+.png
+.jpg

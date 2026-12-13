@@ -1,0 +1,21 @@
+!pip install pymongo
+from pymongo import MongoClient
+
+url = ""
+client = MongoClient(url)
+
+db = client['streamflix_db']
+movies_col = db['movies']
+
+
+movies_col.delete_many({}) 
+
+complex_movies = [
+    {"title": "The Matrix", "genre": "Sci-Fi", "year": 1999, "imdb_rating": 8.7, "tags": ["cyberpunk", "simulation", "action"], "box_office": {"budget": 63, "revenue": 463}},
+    {"title": "Toy Story", "genre": "Animation", "year": 1995, "imdb_rating": 8.3, "tags": ["family", "pixar", "toys"], "box_office": {"budget": 30, "revenue": 394}},
+    {"title": "Interstellar", "genre": "Sci-Fi", "year": 2014, "imdb_rating": 8.6, "tags": ["space", "time-travel", "drama"], "box_office": {"budget": 165, "revenue": 701}},
+    {"title": "The Dark Knight", "genre": "Action", "year": 2008, "imdb_rating": 9.0, "tags": ["superhero", "crime", "gritty"], "box_office": {"budget": 185, "revenue": 1004}},
+    {"title": "Spirited Away", "genre": "Animation", "year": 2001, "imdb_rating": 8.6, "tags": ["anime", "magic", "family"], "box_office": {"budget": 19, "revenue": 395}}
+]
+movies_col.insert_many(complex_movies)
+print("Connected and Fresh Data Inserted!")
